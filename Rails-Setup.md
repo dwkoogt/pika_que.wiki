@@ -7,7 +7,7 @@ Typical worker for ActiveJob will look like this:
 ```ruby
 class ActiveJobWorker
   include PikaQue::Worker
-  from_queue 'job-queue-name'
+  from_queue 'active-job'
   config codec: PikaQue::Codecs::RAILS
 
   def perform(msg)
@@ -27,8 +27,11 @@ processors:
       retry_mode: :const
   - workers:
     - queue: default
-    - queue: my-job-queue
+    - queue: rocket
     handler_class: PikaQue::Handlers::RetryHandler
     handler_options:
       retry_mode: :exp
+  - workers:
+    - worker: ActiveJobWorker
+    handler_class: PikaQue::Handlers::ErrorHandler
 ```
