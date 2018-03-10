@@ -1,4 +1,4 @@
-# Rails Setup
+# ActiveJob
 
 Rails defines two default queues; `default` for ActiveJob and `mailers` for ActionMailer.
 
