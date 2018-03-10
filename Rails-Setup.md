@@ -21,6 +21,14 @@ PikaQue will create workers similar to above for queue names defined in `config/
 ```
 processors:
   - workers:
-    - queue: default
     - queue: mailers
+    handler_class: PikaQue::Handlers::RetryHandler
+    handler_options:
+      retry_mode: :const
+  - workers:
+    - queue: default
+    - queue: my-job-queue
+    handler_class: PikaQue::Handlers::RetryHandler
+    handler_options:
+      retry_mode: :exp
 ```
