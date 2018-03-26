@@ -35,3 +35,19 @@ processors:
     - worker: ActiveJobWorker
     handler_class: PikaQue::Handlers::ErrorHandler
 ```
+
+To configure PikaQue, create a pika_que.rb in:
+
+    config/initializers
+
+Settings can looks like:
+
+```ruby
+# pika_que.rb
+
+PikaQue.configure :amqp => 'amqp://guest:guest@localhost:5672',
+                  :vhost => '/'
+                  # see PikaQue::Configuration for more options
+
+PikaQue::Logging.logger = Rails.logger
+```
