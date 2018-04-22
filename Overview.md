@@ -58,7 +58,7 @@ PikaQue.logger.level = ::Logger::WARN
 PikaQue will not start workers on server without setting up processors. Processors can be setup in `PikaQue.config` or with `-w` command line input with comma separated values or `-C` with a yaml configuration file. (For Rails, it will try to pick up `config/pika_que.yml` and run it as default.)
 Each processor is setup with its own channel, thread pool and can have any number of workers.
 
-```
+```yml
 # my_config.yml
 
 delay: true
