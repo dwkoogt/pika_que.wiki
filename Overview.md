@@ -93,7 +93,7 @@ processors:
       prefetch: 2
     concurrency: 2
 
-# workers can be defined with or without worker key.
+# workers can be defined with or without worker key. (or queue/queue_name for rails)
 ```
 
 Then run the server with config file.
