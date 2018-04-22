@@ -1,4 +1,4 @@
-## Setup
+# Setup
 
 Worker needs `perform` method implemented and typical setup will look like this:
 
