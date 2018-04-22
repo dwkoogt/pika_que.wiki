@@ -18,7 +18,8 @@ end
 ```
 
 PikaQue will create workers similar to above for queue names defined in `config/pika_que.yml`.
-```
+
+```yml
 processors:
   - workers:
     - queue: mailers
